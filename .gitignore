@@ -1,0 +1,28 @@
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# NodeJS / Frontend
+**/node_modules/
+**/dist/
+frontend/.npm/
+npm-debug.log
+
+# Java / Backend
+**/target/
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# IDEs and OS files
+.idea/
+.vscode/
+*.swp
+*.iml
+.project
+.classpath
+.settings/
+.DS_Store
+Thumbs.db
