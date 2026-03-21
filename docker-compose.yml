@@ -37,5 +37,12 @@ services:
     depends_on:
       - backend
 
+  notification-service:
+    build:
+      context: ./notification-service
+    container_name: notification_service
+    ports:
+      - "5000:5000"
+
 volumes:
   pgdata:

@@ -51,7 +51,10 @@ public class TaskController {
 
         // Add Notification Microservice Call
         try {
-            org.springframework.web.client.RestTemplate restTemplate = new org.springframework.web.client.RestTemplate();
+            org.springframework.http.client.SimpleClientHttpRequestFactory factory = new org.springframework.http.client.SimpleClientHttpRequestFactory();
+            factory.setConnectTimeout(2000);
+            factory.setReadTimeout(2000);
+            org.springframework.web.client.RestTemplate restTemplate = new org.springframework.web.client.RestTemplate(factory);
             String notificationUrl = "http://notification-service:5000/send";
             java.util.Map<String, String> request = new java.util.HashMap<>();
             request.put("message", "User " + user.getEmail() + " added task: " + task.getTitle());
