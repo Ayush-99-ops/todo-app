@@ -48,6 +48,19 @@ public class TaskController {
         task.setUser(user);
         
         Task savedTask = taskRepository.save(task);
+
+        // Add Notification Microservice Call
+        try {
+            org.springframework.web.client.RestTemplate restTemplate = new org.springframework.web.client.RestTemplate();
+            String notificationUrl = "http://notification-service:5000/send";
+            java.util.Map<String, String> request = new java.util.HashMap<>();
+            request.put("message", "User " + user.getEmail() + " added task: " + task.getTitle());
+            restTemplate.postForObject(notificationUrl, request, String.class);
+            System.out.println("Sent notification request successfully!");
+        } catch (Exception e) {
+            System.out.println("Failed to send notification: " + e.getMessage());
+        }
+
         return ResponseEntity.ok(mapToDto(savedTask));
     }
 

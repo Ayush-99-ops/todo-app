@@ -136,9 +136,9 @@ const Dashboard = ({ setAuth }) => {
             <h2 className="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
               Task Overview
             </h2>
-            <div className="h-64">
+            <div className="h-64 w-full" style={{ minWidth: 0, minHeight: 0 }}>
               {tasks.length > 0 ? (
-                <ResponsiveContainer width="100%" height="100%">
+                <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                   <PieChart>
                     <Pie
                       data={pieData}
